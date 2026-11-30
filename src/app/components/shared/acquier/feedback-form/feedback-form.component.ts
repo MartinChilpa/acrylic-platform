@@ -6,6 +6,7 @@ import { TranslocoModule } from '@jsverse/transloco';
 export interface FeedbackMessage {
   message: string;
   email: string;
+  website?: string;
 }
 
 /**
@@ -39,7 +40,7 @@ export class FeedbackFormComponent {
   set status(value: FeedbackStatus) {
     this.currentStatus = value;
     if (value === 'sent') {
-      this.form.reset({ message: '', email: this.form.controls.email.value });
+      this.form.reset({ message: '', email: this.form.controls.email.value, website: '' });
       this.submitted = false;
     }
   }
@@ -63,8 +64,9 @@ export class FeedbackFormComponent {
   };
 
   readonly form = this.fb.nonNullable.group({
-    message: ['', [notBlank]],
-    email: ['', [notBlank, Validators.email]],
+    message: ['', [notBlank, Validators.maxLength(5000)]],
+    email: ['', [notBlank, Validators.email, Validators.maxLength(254)]],
+    website: [''],
   });
 
   /** Errors show after the first submit attempt, then update as the user types. */
@@ -90,7 +92,7 @@ export class FeedbackFormComponent {
       (this.form.controls.message.invalid ? this.messageInput : this.emailInput)?.nativeElement.focus();
       return;
     }
-    const { message, email } = this.form.getRawValue();
-    this.send.emit({ message: message.trim(), email: email.trim() });
+    const { message, email, website } = this.form.getRawValue();
+    this.send.emit({ message: message.trim(), email: email.trim(), website: website.trim() });
   }
 }

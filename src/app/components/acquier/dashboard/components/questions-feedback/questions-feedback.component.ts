@@ -7,6 +7,8 @@ import {
   FeedbackStatus,
 } from '../../../../shared/acquier/feedback-form/feedback-form.component';
 import { TeamBrandingService } from '../../../../../services/team-branding.service';
+import { FeedbackService } from '../../../../../services/feedback.service';
+import { Router } from '@angular/router';
 
 /**
  * Questions & Feedback tab (Figma 2688:53511 · "Direct form").
@@ -22,6 +24,8 @@ import { TeamBrandingService } from '../../../../../services/team-branding.servi
 })
 export class QuestionsFeedbackComponent implements OnInit {
   private brandingService = inject(TeamBrandingService);
+  private feedbackService = inject(FeedbackService);
+  private router = inject(Router);
 
   /** Club branding for the page header, same source the other tabs use. */
   private initialBranding = this.brandingService.getActiveBranding();
@@ -33,14 +37,59 @@ export class QuestionsFeedbackComponent implements OnInit {
 
   status: FeedbackStatus = 'idle';
 
+  private readonly cooldownMs = 30_000;
+  private readonly cooldownKey = 'acrylic.feedback.cooldownUntil';
+  private readonly dupeKey = 'acrylic.feedback.lastMessageV2';
+
   ngOnInit(): void {
     this.brandingService.applyCssVars(this.initialBranding);
   }
 
   /**
-   * The form has validated the message and email. Sending is not wired yet
-   * (no backend for it); when it is: set status to 'sending', then 'sent' on
-   * success or 'error' on failure (the form keeps the text for a retry).
+   * Confirm immediately. The HTTP request continues in the background; until
+   * the backend contract is live, no failure state replaces the optimistic success.
    */
-  onSend(_message: FeedbackMessage): void {}
+  onSend(message: FeedbackMessage): void {
+    if (this.status === 'sending' || this.status === 'sent') { return; }
+
+    if (message.website?.trim()) {
+      this.status = 'sent';
+      return;
+    }
+
+    const now = Date.now();
+    const cooldownUntil = Number(sessionStorage.getItem(this.cooldownKey) || 0);
+    if (cooldownUntil > now) {
+      this.status = 'error';
+      return;
+    }
+
+    const duplicate = `${message.email.toLowerCase()}\n${message.message}`;
+    if (sessionStorage.getItem(this.dupeKey) === duplicate) {
+      this.status = 'error';
+      return;
+    }
+
+    sessionStorage.setItem(this.cooldownKey, String(Date.now() + this.cooldownMs));
+    sessionStorage.setItem(this.dupeKey, duplicate);
+    this.status = 'sent';
+
+    this.feedbackService.send({
+      message: message.message,
+      email: message.email,
+      website: message.website,
+      submitted_at: new Date().toISOString(),
+    }).subscribe({
+      next: () => {},
+      error: () => {},
+    });
+  }
+
+  sendAnother(): void {
+    this.status = 'idle';
+  }
+
+  goHome(): void {
+    this.router.navigate(['/brand/dashboard']);
+  }
 }

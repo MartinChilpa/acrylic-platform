@@ -16,6 +16,22 @@
       <p class="qf-page__lede">{{ 'feedback.intro' | transloco }}</p>
     </header>
 
-    <acrylic-feedback-form [status]="status" (send)="onSend($event)"></acrylic-feedback-form>
+    @if (status === 'sent') {
+      <section class="qf-success" role="status" aria-live="polite">
+        <span class="qf-success__icon" aria-hidden="true">✓</span>
+        <h3 class="qf-success__title">{{ 'feedback.sent' | transloco }}</h3>
+        <p class="qf-success__prompt">{{ 'feedback.whatNext' | transloco }}</p>
+        <div class="qf-success__actions">
+          <button type="button" class="qf-success__button qf-success__button--primary" (click)="goHome()">
+            {{ 'feedback.goHome' | transloco }}
+          </button>
+          <button type="button" class="qf-success__button" (click)="sendAnother()">
+            {{ 'feedback.sendAnother' | transloco }}
+          </button>
+        </div>
+      </section>
+    } @else {
+      <acrylic-feedback-form [status]="status" (send)="onSend($event)"></acrylic-feedback-form>
+    }
   </div>
 </div>

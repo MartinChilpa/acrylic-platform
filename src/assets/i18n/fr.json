@@ -531,5 +531,8 @@
   "feedback.sendFailed": "Impossible d’envoyer votre message. Votre texte est conservé ; réessayez.",
   "feedback.errors.messageRequired": "Saisissez un message.",
   "feedback.errors.emailRequired": "Saisissez votre adresse e-mail.",
-  "feedback.errors.emailInvalid": "Saisissez une adresse e-mail valide."
+  "feedback.errors.emailInvalid": "Saisissez une adresse e-mail valide.",
+  "feedback.whatNext": "Que souhaitez-vous faire ensuite ?",
+  "feedback.goHome": "Retour à l’accueil",
+  "feedback.sendAnother": "Envoyer un autre commentaire"
 }

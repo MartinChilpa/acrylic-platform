@@ -531,5 +531,8 @@
   "feedback.sendFailed": "We couldn’t send your message. Your text is kept; try again.",
   "feedback.errors.messageRequired": "Enter a message.",
   "feedback.errors.emailRequired": "Enter your email address.",
-  "feedback.errors.emailInvalid": "Enter a valid email address."
+  "feedback.errors.emailInvalid": "Enter a valid email address.",
+  "feedback.whatNext": "What would you like to do next?",
+  "feedback.goHome": "Go to home",
+  "feedback.sendAnother": "Send another feedback"
 }
