@@ -71,7 +71,7 @@ describe('FeedbackFormComponent', () => {
     type(emailInput(), ' me@club.com ');
     submit();
 
-    expect(sent).toEqual([{ message: 'Need help with a license', email: 'me@club.com' }]);
+    expect(sent).toEqual([{ message: 'Need help with a license', email: 'me@club.com', website: '' }]);
     expect(errors()).toEqual([]);
   });
 

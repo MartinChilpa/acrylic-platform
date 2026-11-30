@@ -1,4 +1,9 @@
 <form class="qf-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="qf-honeypot" aria-hidden="true">
+    <label for="qf-website">Website</label>
+    <input id="qf-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+  </div>
+
   <!-- QF / Message field -->
   <div class="qf-field">
     <label class="qf-field__label" [for]="ids.message">{{ 'feedback.messageLabel' | transloco }}</label>
@@ -7,6 +12,7 @@
               [id]="ids.message"
               formControlName="message"
               required
+              maxlength="5000"
               [placeholder]="'feedback.messagePlaceholder' | transloco"
               [attr.aria-invalid]="messageError ? 'true' : null"
               [attr.aria-describedby]="messageError ? ids.message + '-error' : null"></textarea>
@@ -26,6 +32,7 @@
            inputmode="email"
            formControlName="email"
            required
+           maxlength="254"
            [placeholder]="'feedback.emailPlaceholder' | transloco"
            [attr.aria-invalid]="emailError ? 'true' : null"
            [attr.aria-describedby]="(emailError ? ids.email + '-error ' : '') + ids.email + '-hint'" />

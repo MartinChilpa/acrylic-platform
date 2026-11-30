@@ -532,5 +532,8 @@
   "feedback.sendFailed": "No pudimos enviar tu mensaje. Tu texto se conserva; inténtalo de nuevo.",
   "feedback.errors.messageRequired": "Escribe un mensaje.",
   "feedback.errors.emailRequired": "Escribe tu correo electrónico.",
-  "feedback.errors.emailInvalid": "Escribe un correo electrónico válido."
+  "feedback.errors.emailInvalid": "Escribe un correo electrónico válido.",
+  "feedback.whatNext": "¿Qué quieres hacer ahora?",
+  "feedback.goHome": "Ir al inicio",
+  "feedback.sendAnother": "Enviar otro comentario"
 }
