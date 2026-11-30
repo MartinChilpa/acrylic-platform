@@ -58,21 +58,36 @@ export class QuestionsFeedbackComponent implements OnInit {
     }
 
     const now = Date.now();
-    const cooldownUntil = Number(sessionStorage.getItem(this.cooldownKey) || 0);
+    let cooldownUntil = 0;
+    try {
+      cooldownUntil = Number(sessionStorage.getItem(this.cooldownKey) || 0);
+    } catch {
+      cooldownUntil = 0;
+    }
     if (cooldownUntil > now) {
       this.status = 'error';
       return;
     }
 
     const duplicate = `${message.email.toLowerCase()}\n${message.message}`;
-    if (sessionStorage.getItem(this.dupeKey) === duplicate) {
+    let previousDuplicate = '';
+    try {
+      previousDuplicate = sessionStorage.getItem(this.dupeKey) || '';
+    } catch {
+      previousDuplicate = '';
+    }
+    if (previousDuplicate === duplicate) {
       this.status = 'error';
       return;
     }
 
-    sessionStorage.setItem(this.cooldownKey, String(Date.now() + this.cooldownMs));
-    sessionStorage.setItem(this.dupeKey, duplicate);
     this.status = 'sent';
+    try {
+      sessionStorage.setItem(this.cooldownKey, String(Date.now() + this.cooldownMs));
+      sessionStorage.setItem(this.dupeKey, duplicate);
+    } catch {
+      // Session storage is optional; the backend remains the authority.
+    }
 
     this.feedbackService.send({
       message: message.message,
